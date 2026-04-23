@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductFilterRequest;
 use App\Services\ProductFilterService;
-use Illuminate\Http\Request;
-
 
 class ProductController extends Controller
 {   
@@ -20,10 +19,10 @@ class ProductController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(Request $request)
-    {
+    public function __invoke(ProductFilterRequest $request)
+    {        
         //Сервис фильтрации и сортировки
-        $products = $this->productFilterService->filterAndSort($request);        
+        $products = $this->productFilterService->filterAndSort($request->validated());        
 
         return $products;
     }

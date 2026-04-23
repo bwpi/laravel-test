@@ -4,7 +4,6 @@ namespace App\Repositories;
 
 use App\Contracts\Repositories\ProductRepositoryInterface;
 use App\Models\Product;
-use Illuminate\Http\Request;
 
 class ProductRepository implements ProductRepositoryInterface
 {
@@ -19,11 +18,9 @@ class ProductRepository implements ProductRepositoryInterface
     // Значение сортировки по умолчанию
     private string $defaultSortOption = 'newest';
 
-    public function applyFilters(Request $request)
+    public function applyFilters(array $filters)
     {
-        $query = Product::query();
-
-        $filters = $request->all();
+        $query = Product::query();        
 
         $this->applySearchFilter($query, $filters['q'] ?? null);
         $this->applyPriceFilter($query, $filters['price_from'] ?? null, $filters['price_to'] ?? null);
@@ -38,8 +35,7 @@ class ProductRepository implements ProductRepositoryInterface
         $this->applySorting($query, $filters['sort'] ?? $this->defaultSortOption);
 
         // Количество записей на странице
-        $perPage = $filters['per_page'] ?? 15;
-        // $perPage = $request->input('per_page', 15);
+        $perPage = $filters['per_page'] ?? 15;       
 
         /**
          * Пагинация

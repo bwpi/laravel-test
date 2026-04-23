@@ -2,20 +2,19 @@
 
 namespace App\Services;
 
-use App\Repositories\ProductRepository;
-use Illuminate\Http\Request;
+use App\Contracts\Repositories\ProductRepositoryInterface;
 
 class ProductFilterService
 {
     private $productRepository;
 
-    public function __construct(ProductRepository $productRepository)
+    public function __construct(ProductRepositoryInterface $productRepository)
     {
         $this->productRepository = $productRepository;
     }
 
-    public function filterAndSort(Request $request)
+    public function filterAndSort(array $filters)
     {
-        return $this->productRepository->applyFilters($request);
+        return $this->productRepository->applyFilters($filters);
     }    
 }

@@ -217,9 +217,33 @@
                 </div>
             </main>
         </div>
-
+        <a id="get_all" href="#">Запрос</a>
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script>
+            $(document).ready(function(e) {
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+                $('#get_all').click(function(e){
+                    e.preventDefault();
+                    $.ajax({
+                        url: '/products?price_from=50&price_to=10',
+                        method: 'get',
+                        success: function(data) {
+                            console.log('start getAll');
+                            console.log(data)                
+                        },
+                        error: function(data) {
+                            console.log(data)
+                        }
+                    });
+                });    
+            });
+        </script>        
     </body>
 </html>
