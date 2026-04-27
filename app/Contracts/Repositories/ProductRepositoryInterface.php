@@ -2,7 +2,9 @@
 
 namespace App\Contracts\Repositories;
 
+use App\DTO\ProductFilterDTO;
+
 interface ProductRepositoryInterface
 {
-    public function applyFilters(array $filters);
+    public function applyFilters(ProductFilterDTO $filterDTO);
 }

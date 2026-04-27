@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\DTO\ProductFilterDTO;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductFilterRequest;
 use App\Services\ProductFilterService;
-use Illuminate\Support\Facades\Validator;
-// use Illuminate\Http\Request;
-
 
 class ProductController extends Controller
 {   
@@ -24,8 +22,10 @@ class ProductController extends Controller
      */
     public function __invoke(ProductFilterRequest $request)
     {        
+        // Создаём DTO из валидированных данных запроса
+        $filterDTO = ProductFilterDTO::fromArray($request->validated());
         //Сервис фильтрации и сортировки
-        $products = $this->productFilterService->filterAndSort($request->validated());        
+        $products = $this->productFilterService->filterAndSort($filterDTO);        
 
         return response()->json([
             'success' => true,

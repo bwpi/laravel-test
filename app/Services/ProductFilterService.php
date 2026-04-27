@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\Repositories\ProductRepositoryInterface;
+use App\DTO\ProductFilterDTO;
 
 class ProductFilterService
 {
@@ -13,8 +14,8 @@ class ProductFilterService
         $this->productRepository = $productRepository;
     }
 
-    public function filterAndSort(array $filters)
+    public function filterAndSort(ProductFilterDTO $filterDTO)
     {
-        return $this->productRepository->applyFilters($filters);
+        return $this->productRepository->applyFilters($filterDTO);
     }    
 }

@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\Contracts\Repositories\ProductRepositoryInterface;
+use App\DTO\ProductFilterDTO;
+use App\Models\Category;
 use App\Models\Product;
 
 class ProductRepository implements ProductRepositoryInterface
@@ -18,29 +20,29 @@ class ProductRepository implements ProductRepositoryInterface
     // Значение сортировки по умолчанию
     private string $defaultSortOption = 'newest';
 
-    public function applyFilters(array $filters)
+    public function applyFilters(ProductFilterDTO $filterDTO)
     {
         $query = Product::query();        
 
-        $this->applySearchFilter($query, $filters['q'] ?? null);
-        $this->applyPriceFilter($query, $filters['price_from'] ?? null, $filters['price_to'] ?? null);
-        $this->applyCategoryFilter($query, $filters['category_id'] ?? null);
-        $this->applyStockFilter($query, $filters['in_stock'] ?? null);
-        $this->applyRatingFilter($query, $filters['rating_from'] ?? null);
-        $this->applySorting($query, $filters['sort'] ?? $this->defaultSortOption);
+        $this->applySearchFilter($query, $filterDTO->search);
+        $this->applyPriceFilter($query, $filterDTO->priceFrom, $filterDTO->priceTo);
+        $this->applyCategoryFilter($query, $filterDTO->categoryId);
+        $this->applyStockFilter($query, $filterDTO->inStock);
+        $this->applyRatingFilter($query, $filterDTO->ratingFrom);
+        $this->applySorting($query, $filterDTO->sort ?? $this->defaultSortOption);
 
         /**
          * Сортировка
          */
-        $this->applySorting($query, $filters['sort'] ?? $this->defaultSortOption);
+        $this->applySorting($query, $filterDTO->sort ?? $this->defaultSortOption);
 
         // Количество записей на странице
-        $perPage = $filters['per_page'] ?? 15;       
+        $perPage = $filterDTO->perPage ?? 15;
 
         /**
          * Пагинация
          */
-        return $query->paginate($perPage)->appends($filters);
+        return $query->paginate($perPage)->appends($filterDTO->toArray());
     }
 
     private function applySearchFilter($query, ?string $search): void
